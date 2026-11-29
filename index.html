@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alumni registration form for collecting alumni, academic, professional and feedback information.">
+  <title>Alumni Registration | Alumni Connect</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Alumni Connect home">
+      <span class="brand-mark">A</span>
+      <span>ALUMNI <strong>CONNECT</strong></span>
+    </a>
+    <span class="header-note">Stay connected. Keep growing.</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR JOURNEY CONTINUES</p>
+      <h1 id="page-title">Alumni Registration</h1>
+      <p class="intro-copy">Reconnect with your department, share your journey, and help us build a stronger alumni community.</p>
+      <div class="intro-rule"><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="form-card" aria-label="Alumni registration form">
+      <div class="form-heading">
+        <div>
+          <p class="section-kicker">REGISTRATION FORM</p>
+          <h2>Tell us about yourself</h2>
+        </div>
+        <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+      </div>
+
+      <form id="alumniForm" novalidate>
+        <fieldset>
+          <legend><span class="legend-number">01</span> Personal information</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full name <span>*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" minlength="3" maxlength="70" placeholder="e.g. Aditi Sharma" required>
+              <small class="error" id="fullNameError"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span>*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+              <small class="error" id="emailError"></small>
+            </div>
+            <div class="field">
+              <label for="phone">Contact number <span>*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required>
+              <small class="hint">Enter a 10-digit Indian mobile number, optionally with +91.</small>
+              <small class="error" id="phoneError"></small>
+            </div>
+            <div class="field">
+              <label for="dob">Date of birth <span>*</span></label>
+              <input id="dob" name="dob" type="date" autocomplete="bday" required>
+              <small class="error" id="dobError"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="legend-number">02</span> Academic details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="passingYear">Academic batch / year of passing <span>*</span></label>
+              <select id="passingYear" name="passingYear" required>
+                <option value="">Select passing year</option>
+              </select>
+              <small class="error" id="passingYearError"></small>
+            </div>
+            <div class="field">
+              <label for="course">Course / department <span>*</span></label>
+              <input id="course" name="course" type="text" minlength="2" maxlength="80" placeholder="e.g. B.Sc. Computer Science" required>
+              <small class="error" id="courseError"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="legend-number">03</span> Professional details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="designation">Current designation <span>*</span></label>
+              <input id="designation" name="designation" type="text" minlength="2" maxlength="80" placeholder="e.g. Software Developer" required>
+              <small class="error" id="designationError"></small>
+            </div>
+            <div class="field">
+              <label for="organization">Organization / company name <span>*</span></label>
+              <input id="organization" name="organization" type="text" minlength="2" maxlength="100" placeholder="Where do you work?" required>
+              <small class="error" id="organizationError"></small>
+            </div>
+            <div class="field field-full">
+              <label for="location">Current location <span>*</span></label>
+              <input id="location" name="location" type="text" minlength="2" maxlength="80" autocomplete="address-level2" placeholder="e.g. New Delhi, India" required>
+              <small class="error" id="locationError"></small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="legend-number">04</span> Feedback and suggestions</legend>
+          <div class="field">
+            <label for="feedback">Share your feedback <span class="optional">(optional)</span></label>
+            <textarea id="feedback" name="feedback" rows="5" maxlength="300" placeholder="Share a suggestion, memory, or idea for the alumni community..."></textarea>
+            <div class="counter-row">
+              <small>Maximum 300 characters</small>
+              <output id="charCount" for="feedback" aria-live="polite">0 / 300</output>
+            </div>
+            <small class="error" id="feedbackError"></small>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-reset" type="reset">Reset form</button>
+          <button class="btn btn-submit" type="submit">Submit registration <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="form-footnote">Your information is collected for alumni community and institutional communication purposes.</p>
+        <div id="formMessage" class="form-message" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <footer class="page-footer">
+      <span>ALUMNI CONNECT</span>
+      <span>One community. Many journeys.</span>
+    </footer>
+  </main>
+</body>
+</html>
